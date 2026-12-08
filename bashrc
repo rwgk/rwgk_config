@@ -2121,6 +2121,19 @@ pobox() {
 [ -f "$HOME/.bashrc_os" ] && . "$HOME/.bashrc_os"
 [ -f "$HOME/.bashrc_host" ] && . "$HOME/.bashrc_host"
 
+if [[ $- == *i* && -n ${SSH_CONNECTION:-} ]] && shopt -q login_shell; then
+    _rwgk_history_file=${HISTFILE:-$HOME/.bash_history}
+    if [[ ! -f "$_rwgk_history_file" ]] ||
+        ! awk '
+            /^#[0-9]+$/ { next }
+            ++lines == 1000 { exit }
+            END { exit lines < 1000 }
+        ' 2>/dev/null <"$_rwgk_history_file"; then
+        printf 'WARNING: %s has fewer than 1000 command lines\n' "$_rwgk_history_file" >&2
+    fi
+    unset _rwgk_history_file
+fi
+
 if [ -f "$HOME/rwgk_config/path_utility.py" ]; then
     if [ -x /usr/bin/python3 ]; then
         export PATH=$(/usr/bin/python3 "$HOME/rwgk_config/path_utility.py" tidy PATH)
