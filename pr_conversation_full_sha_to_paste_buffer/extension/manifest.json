@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub PR Conversation SHA Copy",
+  "version": "1.0.0",
+  "description": "Copy the full commit SHA from a GitHub pull request's Conversation tab.",
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
